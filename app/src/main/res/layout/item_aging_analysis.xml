@@ -1,0 +1,174 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:cardUseCompatPadding="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvCardHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:text="📊 Aging Analysis — Proposals"
+                    android:textColor="#344054"
+                    android:textStyle="bold" />
+
+                <!-- Progress Row 1 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="70dp"
+                        android:layout_height="wrap_content"
+                        android:text="0-7 days"
+                        android:textColor="#667085"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/progress1"
+                        style="@android:style/Widget.ProgressBar.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="8dp"
+                        android:layout_weight="1"
+                        android:progress="10"
+                        android:progressTint="#32D583" />
+
+                    <TextView
+                        android:id="@+id/tvCount1"
+                        android:layout_width="20dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:text="0"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Progress Row 2 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="70dp"
+                        android:layout_height="wrap_content"
+                        android:text="8-15 days"
+                        android:textColor="#667085"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/progress2"
+
+                        style="@android:style/Widget.ProgressBar.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="8dp"
+                        android:layout_weight="1"
+                        android:progress="70"
+                        android:progressTint="#FDB022" />
+
+                    <TextView
+                        android:id="@+id/tvCount2"
+
+                        android:layout_width="20dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:text="1"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="70dp"
+                        android:layout_height="wrap_content"
+                        android:text="16-30 days"
+                        android:textColor="#667085"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/progress3"
+
+                        style="@android:style/Widget.ProgressBar.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="8dp"
+                        android:layout_weight="1"
+                        android:progress="70"
+                        android:progressTint="#F38744" />
+
+                    <TextView
+                        android:id="@+id/tvCount3"
+
+                        android:layout_width="20dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:text="1"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="70dp"
+                        android:layout_height="wrap_content"
+                        android:text="30+ days"
+                        android:textColor="#667085"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/progress4"
+
+                        style="@android:style/Widget.ProgressBar.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="8dp"
+                        android:layout_weight="1"
+                        android:progress="70"
+                        android:progressTint="#F04438" />
+
+                    <TextView
+                        android:id="@+id/tvCount4"
+
+                        android:layout_width="20dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="end"
+                        android:text="1"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
+
+</layout>
+
