@@ -12,6 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.example.branchofficeproposal.adapter.AgingStackAdapter
+import com.example.branchofficeproposal.adapter.GraphAdapter
 import com.example.branchofficeproposal.adapter.ProposalAdapter
 import com.example.branchofficeproposal.adapter.SummaryAdapter
 import com.example.branchofficeproposal.databinding.ActivityDashboardBinding
@@ -25,15 +26,14 @@ class DashboardActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDashboardBinding
     private val handler = Handler(Looper.getMainLooper())
 
-    private var currentPage = 0
-
+    // FIX 1: Safe Auto-Scroll Logic using Modulo
     private val autoScrollRunnable = object : Runnable {
         override fun run() {
-
-            currentPage++
-
-            binding.viewPagerCards.currentItem = currentPage
-
+            val count = binding.viewPagerCards.adapter?.itemCount ?: 0
+            if (count > 0) {
+                val nextItem = (binding.viewPagerCards.currentItem + 1) % count
+                binding.viewPagerCards.setCurrentItem(nextItem, true)
+            }
             handler.postDelayed(this, 5000)
         }
     }
@@ -47,7 +47,6 @@ class DashboardActivity : AppCompatActivity() {
         }
 
         super.onCreate(savedInstanceState)
-
         binding = ActivityDashboardBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -58,8 +57,6 @@ class DashboardActivity : AppCompatActivity() {
             insets
         }
 
-
-// 3. Handle the toggle logic
         binding.themeToggle.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
@@ -70,177 +67,108 @@ class DashboardActivity : AppCompatActivity() {
             }
         }
 
+        // --- Data ---
         val cards = listOf(
-            SummaryCard(
-                "TOTAL INITIATED",
-                "1",
-                "FY 2026-27",
-                R.drawable.bg_card_left_accent_blue,
-                android.graphics.Color.parseColor("#2E90FA")
-            ), SummaryCard(
-                "UNDER APPROVAL",
-                "2",
-                "Across all levels",
-                R.drawable.bg_card_left_accent_yellow,
-                android.graphics.Color.parseColor("#FDB022")
-            ), SummaryCard(
-                "UNDER EXECUTION",
-                "3",
-                "Post Approval Stages",
-                R.drawable.bg_card_left_accent_orange,
-                android.graphics.Color.parseColor("#F38744")
-            ), SummaryCard(
-                "GO LIVE COMPLETE",
-                "4",
-                "Branches opened",
-                R.drawable.bg_card_left_accent_green,
-                android.graphics.Color.parseColor("#12B76A")
-            ), SummaryCard(
-                "REJECTED",
-                "5",
-                "Closed Proposals",
-                R.drawable.bg_card_left_accent_red,
-                android.graphics.Color.parseColor("#F04438")
-            )
+            SummaryCard("TOTAL INITIATED", "1", "FY 2026-27", R.drawable.bg_card_left_accent_blue, android.graphics.Color.parseColor("#2E90FA")),
+            SummaryCard("UNDER APPROVAL", "2", "Across all levels", R.drawable.bg_card_left_accent_yellow, android.graphics.Color.parseColor("#FDB022")),
+            SummaryCard("UNDER EXECUTION", "3", "Post Approval", R.drawable.bg_card_left_accent_orange, android.graphics.Color.parseColor("#F38744")),
+            SummaryCard("GO LIVE", "4", "Opened", R.drawable.bg_card_left_accent_green, android.graphics.Color.parseColor("#12B76A")),
+            SummaryCard("REJECTED", "5", "Closed", R.drawable.bg_card_left_accent_red, android.graphics.Color.parseColor("#F04438"))
         )
         val agingData = listOf(
             AgingAnalysisModel("📊 Proposals Analysis", 12, 5, 2, 1),
             AgingAnalysisModel("📊 Tasks Analysis", 8, 10, 4, 0),
             AgingAnalysisModel("📊 Review Analysis", 3, 2, 8, 5)
         )
-
         val proposalList = listOf(
-            Proposal(
-                "Thrissur East Branch",
-                "BSAM/KL/26-27/0001",
-                "Thrissur",
-                "₹165/sqft",
-                "21 days",
-                "At Jinesh",
-                "In Approval"
-            ), Proposal(
-                "Palakkad Town Branch",
-                "BSAM/KL/26-27/0005",
-                "Palakkad",
-                "₹140/sqft",
-                "5 days",
-                "At Regional Manager",
-                "Completed"
-            )
+            Proposal("Thrissur Branch", "BSAM/KL/0001", "Thrissur", "₹165/sqft", "21 days", "At Jinesh", "In Approval"),
+            Proposal("Palakkad Branch", "BSAM/KL/0005", "Palakkad", "₹140/sqft", "5 days", "Manager", "Completed")
         )
 
+        // --- Adapters ---
         binding.rvRecentProposals.adapter = ProposalAdapter(proposalList)
+        binding.viewPagerCards.adapter = SummaryAdapter(cards)
+        binding.stackViewPager.adapter = AgingStackAdapter(agingData)
+        binding.graphViewPager.adapter = GraphAdapter(agingData)
 
-        val agingAdapter = AgingStackAdapter(agingData)
-
-        binding.stackViewPager.adapter = agingAdapter
-
-
+        // --- Config ViewPagerCards (Horizontal) ---
         binding.viewPagerCards.apply {
-
-            adapter = SummaryAdapter(cards)
-
             offscreenPageLimit = 3
-
             clipToPadding = false
             clipChildren = false
-
-            getChildAt(0).overScrollMode = RecyclerView.OVER_SCROLL_NEVER
-
-            binding.viewPagerCards.setPageTransformer { page, position ->
-
+            (getChildAt(0) as RecyclerView).overScrollMode = RecyclerView.OVER_SCROLL_NEVER
+            setPageTransformer { page, position ->
                 val absPos = abs(position)
-
-                // Scale effect
                 val scale = 0.8f + (1 - absPos) * 0.2f
                 page.scaleY = scale
                 page.scaleX = scale
-
-                // Stack translation
                 page.translationX = -position * 80f
-
-                // 3D Rotation
                 page.cameraDistance = 20000f
-
                 if (position < 0) {
-                    // Left side
                     page.pivotX = page.width.toFloat()
                     page.rotationY = 12f * absPos
                 } else {
-                    // Right side
                     page.pivotX = 0f
                     page.rotationY = -12f * absPos
                 }
-
-                // Depth fade
                 page.alpha = 0.5f + (1 - absPos) * 0.5f
-
-                // Elevation
                 page.translationZ = (1 - absPos) * 20f
             }
-        }
-
-        binding.viewPagerCards.getChildAt(0).setOnTouchListener { _, event ->
-
-            when (event.action) {
-
-                MotionEvent.ACTION_DOWN -> {
-                    stopAutoScroll()
-                }
-
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-
-                    handler.postDelayed({
-                        startAutoScroll()
-                    }, 5000)
-                }
+            getChildAt(0).setOnTouchListener { _, event ->
+                if (event.action == MotionEvent.ACTION_DOWN) stopAutoScroll()
+                else if (event.action == MotionEvent.ACTION_UP) startAutoScroll()
+                false
             }
-
-            false
         }
+
+        // --- Config Stack & Graph ViewPagers (Vertical Infinite) ---
+        // FIX 2: Correct Start Position Math for Infinite Scroll
+        val middle = Int.MAX_VALUE / 2
+        val startPosition = middle - (middle % agingData.size)
 
         binding.stackViewPager.apply {
-            val agingAdapter = AgingStackAdapter(agingData)
-            adapter = agingAdapter
             orientation = ViewPager2.ORIENTATION_VERTICAL
             offscreenPageLimit = 3
             clipToPadding = false
             clipChildren = false
-
-            // 1. START IN THE MIDDLE FOR INFINITE SCROLL
-            // This math ensures we start at the first item of a set in the middle of the range
-            val startPosition = (Int.MAX_VALUE / 2) - (0)
-            setCurrentItem(startPosition, false)
-
-            // Padding at bottom to show stacked card edges
             setPadding(0, 0, 0, 100)
+            setCurrentItem(startPosition, false) // Apply start position
+            setPageTransformer(VerticalStackTransformer())
+        }
 
-            setPageTransformer { page, position ->
-                val absPos = abs(position)
-
-                if (position >= 0) {
-                    // VERTICAL STACK EFFECT
-                    page.translationY = -position * page.height
-                    val offset = position * 50f
-                    page.translationY += offset
-
-                    val scale = 1f - (absPos * 0.05f)
-                    page.scaleX = scale
-                    page.scaleY = scale
-                    page.alpha = 1f - (absPos * 0.3f)
-                    page.translationZ = -absPos
-                } else {
-                    // EXIT EFFECT (Card slides up)
-                    page.translationY = 0f
-                    page.scaleX = 1f
-                    page.scaleY = 1f
-                    page.alpha = 1f + position
-                    page.translationZ = 0f
-                }
-            }
+        binding.graphViewPager.apply {
+            orientation = ViewPager2.ORIENTATION_VERTICAL
+            offscreenPageLimit = 3
+            clipToPadding = false
+            clipChildren = false
+            setPadding(0, 0, 0, 100)
+            setCurrentItem(startPosition, false) // Apply start position
+            setPageTransformer(VerticalStackTransformer())
         }
 
         startAutoScroll()
+    }
+
+    // Helper class to clean up the code
+    class VerticalStackTransformer : ViewPager2.PageTransformer {
+        override fun transformPage(page: android.view.View, position: Float) {
+            val absPos = abs(position)
+            if (position >= 0) {
+                page.translationY = -position * page.height
+                page.translationY += position * 50f
+                val scale = 1f - (absPos * 0.05f)
+                page.scaleX = scale
+                page.scaleY = scale
+                page.alpha = 1f - (absPos * 0.3f)
+                page.translationZ = -absPos
+            } else {
+                page.translationY = 0f
+                page.scaleX = 1f
+                page.scaleY = 1f
+                page.alpha = 1f + position
+                page.translationZ = 0f
+            }
+        }
     }
 
     private fun startAutoScroll() {
@@ -252,18 +180,7 @@ class DashboardActivity : AppCompatActivity() {
         handler.removeCallbacks(autoScrollRunnable)
     }
 
-    override fun onPause() {
-        super.onPause()
-        stopAutoScroll()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        startAutoScroll()
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        stopAutoScroll()
-    }
+    override fun onPause() { super.onPause(); stopAutoScroll() }
+    override fun onResume() { super.onResume(); startAutoScroll() }
+    override fun onDestroy() { super.onDestroy(); stopAutoScroll() }
 }

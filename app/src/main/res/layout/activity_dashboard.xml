@@ -5,8 +5,8 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:background="@color/white"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:background="@color/white">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -45,10 +45,10 @@
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/themeToggle"
-                    android:layout_centerInParent="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
+                    android:layout_centerInParent="true"
                     android:layout_centerVertical="true"
                     app:thumbIcon="@drawable/ic_theme_icon"
                     app:trackDecorationTint="@color/white" />
@@ -72,10 +72,27 @@
                     android:paddingStart="30dp"
                     android:paddingEnd="30dp" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnToggleView"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Show Graph"
+                    android:textSize="11sp"
+                    app:icon="@drawable/ic_chart" />
+
                 <androidx.viewpager2.widget.ViewPager2
                     android:id="@+id/stackViewPager"
                     android:layout_width="match_parent"
                     android:layout_height="250dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="vertical" />
+
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/graphViewPager"
+                    android:layout_width="match_parent"
+                    android:layout_height="330dp"
                     android:clipChildren="false"
                     android:clipToPadding="false"
                     android:orientation="vertical" />

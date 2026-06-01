@@ -43,5 +43,5 @@ class AgingStackAdapter(private val items: List<AgingAnalysisModel>) :
         holder.tvCount4.text = data.count30Plus.toString()
     }
 
-    override fun getItemCount():  Int = Int.MAX_VALUE
+    override fun getItemCount(): Int = Int.MAX_VALUE
 }
