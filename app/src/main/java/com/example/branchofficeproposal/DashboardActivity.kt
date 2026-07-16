@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.MotionEvent
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
@@ -57,15 +58,6 @@ class DashboardActivity : AppCompatActivity() {
             insets
         }
 
-        binding.themeToggle.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-                sharedPreferences.edit().putBoolean("isDarkMode", true).apply()
-            } else {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-                sharedPreferences.edit().putBoolean("isDarkMode", false).apply()
-            }
-        }
 
         // --- Data ---
         val cards = listOf(
@@ -145,6 +137,7 @@ class DashboardActivity : AppCompatActivity() {
             setCurrentItem(startPosition, false) // Apply start position
             setPageTransformer(VerticalStackTransformer())
         }
+        Graphtogglebutton()
 
         startAutoScroll()
     }
@@ -167,6 +160,34 @@ class DashboardActivity : AppCompatActivity() {
                 page.scaleY = 1f
                 page.alpha = 1f + position
                 page.translationZ = 0f
+            }
+        }
+    }
+    private fun Graphtogglebutton(){
+
+        binding.btnToggleView.setOnClickListener {
+            if (binding.stackViewPager.visibility == View.VISIBLE) {
+                // 1. Switch to GRAPH VIEW
+                binding.stackViewPager.visibility = View.GONE
+                binding.graphViewPager.visibility = View.VISIBLE
+
+                // 2. Update Button UI
+                binding.btnToggleView.text = "Show List"
+                binding.btnToggleView.setIconResource(R.drawable.ic_list) // Make sure you have ic_list
+
+                // 3. Optional: Trigger a fresh scroll animation for the graph
+                binding.graphViewPager.beginFakeDrag()
+                binding.graphViewPager.fakeDragBy(0f)
+                binding.graphViewPager.endFakeDrag()
+
+            } else {
+                // 1. Switch to LIST (STACK) VIEW
+                binding.graphViewPager.visibility = View.GONE
+                binding.stackViewPager.visibility = View.VISIBLE
+
+                // 2. Update Button UI
+                binding.btnToggleView.text = "Show Graph"
+                binding.btnToggleView.setIconResource(R.drawable.ic_chart)
             }
         }
     }

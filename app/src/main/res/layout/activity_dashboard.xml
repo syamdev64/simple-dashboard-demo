@@ -43,15 +43,6 @@
                         android:textSize="12sp" />
                 </LinearLayout>
 
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/themeToggle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerInParent="true"
-                    android:layout_centerVertical="true"
-                    app:thumbIcon="@drawable/ic_theme_icon"
-                    app:trackDecorationTint="@color/white" />
 
             </RelativeLayout>
 
@@ -93,6 +84,7 @@
                     android:id="@+id/graphViewPager"
                     android:layout_width="match_parent"
                     android:layout_height="330dp"
+                    android:visibility="gone"
                     android:clipChildren="false"
                     android:clipToPadding="false"
                     android:orientation="vertical" />

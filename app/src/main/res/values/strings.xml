@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">branchofficeproposal</string>
+
+    <string-array name="dummy_branch_list">
+        <item>Select Option</item>
+        <item>Reason 1</item>
+        <item>Reason 2</item>
+        <item>Reason 3</item>
+        <item>Reason 4</item>
+    </string-array>
 </resources>

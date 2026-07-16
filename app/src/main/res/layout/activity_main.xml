@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
 
     <data>
@@ -1413,7 +1414,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="14dp"
-                    android:visibility="visible"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
                     app:strokeColor="#E9EDF2"
@@ -1677,21 +1677,21 @@
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
                                             android:layout_height="wrap_content"
-                                            android:text="Commercial" />
-
-                                        <RadioButton
-                                            android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-                                            android:layout_height="wrap_content"
-                                            android:text="Residential" />
+                                            android:text="Commercial"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
-                                            android:text="Residential" />
+                                            android:text="Residential"
+                                            android:textColor="@color/black" />
+
+                                        <RadioButton
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="Residential"
+                                            android:textColor="@color/black" />
                                     </RadioGroup>
 
 
@@ -1759,23 +1759,23 @@
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
                                             android:layout_height="wrap_content"
-                                            android:text="Ground" />
+                                            android:text="Ground"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="First" />
+
+                                            android:text="First"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="Others" />
+
+                                            android:text="Others"
+                                            android:textColor="@color/black" />
                                     </RadioGroup>
 
 
@@ -2172,17 +2172,17 @@
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="Yes" />
+
+                                            android:text="Yes"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="No" />
+
+                                            android:text="No"
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -2216,7 +2216,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="14dp"
-                    android:visibility="visible"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
                     app:strokeColor="#E9EDF2"
@@ -2474,23 +2473,23 @@
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
+                                            android:text="Owned"
 
-                                            android:text="Owned" />
-
-                                        <RadioButton
-                                            android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
-                                            android:layout_height="wrap_content"
-                                            android:text="Lease" />
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="Rental" />
+
+                                            android:text="Lease"
+                                            android:textColor="@color/black" />
+
+                                        <RadioButton
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+
+                                            android:text="Rental"
+                                            android:textColor="@color/black" />
                                     </RadioGroup>
 
 
@@ -2523,7 +2522,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="14dp"
-                    android:visibility="visible"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
                     app:strokeColor="#E9EDF2"
@@ -3044,17 +3042,17 @@
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="Yes" />
+
+                                            android:text="Yes"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="No" />
+
+                                            android:text="No"
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -3088,7 +3086,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="14dp"
-                    android:visibility="visible"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
                     app:strokeColor="#E9EDF2"
@@ -3671,17 +3668,17 @@
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="Yes" />
+
+                                            android:text="Yes"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="No" />
+
+                                            android:text="No"
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -3751,17 +3748,17 @@
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="Yes" />
+
+                                            android:text="Yes"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
+                                            android:text="No"
 
-                                            android:text="No" />
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -3831,17 +3828,17 @@
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="Yes" />
+
+                                            android:text="Yes"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="No" />
+
+                                            android:text="No"
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -3910,17 +3907,17 @@
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="Yes" />
+
+                                            android:text="Yes"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="No" />
+
+                                            android:text="No"
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -3990,17 +3987,17 @@
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="Yes" />
+
+                                            android:text="Yes"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="No" />
+
+                                            android:text="No"
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -4033,7 +4030,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="14dp"
-                    android:visibility="visible"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
                     app:strokeColor="#E9EDF2"
@@ -4292,16 +4288,16 @@
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
+                                            android:text="Yes"
 
-                                            android:text="Yes" />
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
+                                            android:text="No"
 
-                                            android:text="No" />
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -4440,16 +4436,16 @@
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
+                                            android:text="Yes"
 
-                                            android:text="Yes" />
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="No" />
+
+                                            android:text="No"
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -4483,7 +4479,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="14dp"
-                    android:visibility="visible"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
                     app:strokeColor="#E9EDF2"
@@ -4676,16 +4671,16 @@
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
+                                            android:text="Yes"
 
-                                            android:text="Yes" />
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
+                                            android:text="No"
 
-                                            android:text="No" />
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -4756,16 +4751,16 @@
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
+                                            android:text="Yes"
 
-                                            android:text="Yes" />
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
+                                            android:text="No"
 
-                                            android:text="No" />
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -4837,16 +4832,16 @@
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
+                                            android:text="Yes"
 
-                                            android:text="Yes" />
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
-                                            android:textColor="@color/black"
+                                            android:text="No"
 
-                                            android:text="No" />
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -4916,17 +4911,17 @@
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="Yes" />
+
+                                            android:text="Yes"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="No" />
+
+                                            android:text="No"
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -4996,17 +4991,17 @@
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="Yes" />
+
+                                            android:text="Yes"
+                                            android:textColor="@color/black" />
 
                                         <RadioButton
                                             android:layout_width="wrap_content"
-                                            android:textColor="@color/black"
-
                                             android:layout_height="wrap_content"
-                                            android:text="No" />
+
+                                            android:text="No"
+                                            android:textColor="@color/black" />
 
                                     </RadioGroup>
 
@@ -5401,6 +5396,32 @@
 
                 </com.google.android.material.card.MaterialCardView>
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Select Reason"
+                    android:textColor="@color/black" />
+
+                <androidx.appcompat.widget.AppCompatSpinner
+                    android:id="@+id/spinnerRegion"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_spinner_feild"
+                    android:entries="@array/dummy_branch_list"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:spinnerMode="dropdown" />
+
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Remarks"
+                    android:textColor="@color/black" />
+
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSubmit"
                     android:layout_width="match_parent"
@@ -5413,6 +5434,11 @@
                     android:textSize="15sp"
                     android:textStyle="bold"
                     app:cornerRadius="14dp" />
+
+                <androidx.appcompat.widget.AppCompatSpinner
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:background="@android:color/white" />
 
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
